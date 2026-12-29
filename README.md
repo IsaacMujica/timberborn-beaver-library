@@ -69,7 +69,12 @@ The points are paid out at the start and end of the shift and at dawn. At first 
 Kits who spend at least 6 hours of a day at school earn a school day. Four days start the kit's first three jobs at level 1. All six days, or five with an experienced teacher, start them at level 2 and add one stat point. With a longer or shorter childhood these numbers grow or shrink with it.
 
 ### Stats
-Every beaver has points from 0 to 3 in Intelligence, Strength and Stamina. They come from the beaver's own id and the settlement, so loading again gives the same ones. The points show in the beaver's window, and they give bonuses only when you turn that on in the settings.
+Every beaver has points from 0 to 3 in Intelligence, Strength and Stamina. They come from the beaver's own id and the settlement, so loading again gives the same ones. The points always show in the beaver's window. They give bonuses only when you turn that on in the settings.
+
+### The Skills box
+A beaver's window has a Skills box. It shows the job and rank, a bar with the points so far and the points for the next level, and the three stats side by side. From level 7 the bar is full and says "Top level". A beaver without a job shows only the stats.
+
+![The Skills box with job, points and stats](pictures/04-skills-box.jpg)
 
 ### What it saves
 Each beaver's levels, stats and school days, and each building's open book, are saved in the settlement.
@@ -94,7 +99,7 @@ With Mod Settings installed:
 
 ## Works with other mods
 
-- **Settlement Stats** shows the levels of your town in its Knowledge tab.
+- **[Better Settlement Stats](https://github.com/IsaacMujica/timberborn-settlement-stats)** (formerly Settlement Stats) shows the levels of your town in its Knowledge tab, as soon as the town has loaded.
 - **Better Toolbar** 0.6.8 or newer groups the buttons into Library and study, and Schools.
 - **Package Beaver** gives teachers and press workers a hat.
 - **[Last Farewell](https://github.com/IsaacMujica/timberborn-last-farewell)**: its Elders' Porch and Old Hands' Club work as small schools, where kits can earn up to four school days.
@@ -132,7 +137,7 @@ Post in the Discussions tab of the [Workshop page](https://steamcommunity.com/sh
 
 ## About
 
-- Version described: 1.0.1. The version history is in the Workshop page's Change Notes.
+- Version described: 1.0.5. The version history is in the Workshop page's Change Notes.
 - Made with the help of AI: AI tools were used to write, test and document this mod.
 - Licence: [MIT](LICENSE). You may reuse and change this code if you keep the copyright notice. It covers this repository only, not the game or other mods.
 - This is a fan-made mod. It is not made or endorsed by Mechanistry.

@@ -17,7 +17,7 @@
   <ItemGroup><Compile Include="PatchGateTests.cs" /><Compile Include="../src/ShadowSettings.cs" Link="ShadowSettings.cs" /><Compile Include="../src/PatchPlan.cs" Link="PatchPlan.cs" /></ItemGroup>
   <ItemGroup><Compile Include="SchoolRegistryTests.cs" /><Compile Include="../src/SchoolRegistry.cs" Link="SchoolRegistry.cs" /><Compile Include="SchoolsTests.cs" /><Compile Include="../src/Schools.cs" Link="Schools.cs" /></ItemGroup>
   <ItemGroup><Compile Include="StatEffectsTests.cs" /><Compile Include="../src/StatEffects.cs" Link="StatEffects.cs" /></ItemGroup>
-  <ItemGroup><Compile Include="UnloadContractTests.cs" /><Compile Include="HallRulesTests.cs" /><Compile Include="SpeedScalingTests.cs" /><Compile Include="ClockGuardTests.cs" /><Compile Include="DevHelperTests.cs" /><Compile Include="../src/DevHelper.cs" Link="DevHelper.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="UnloadContractTests.cs" /><Compile Include="HallRulesTests.cs" /><Compile Include="SpeedScalingTests.cs" /><Compile Include="ClockGuardTests.cs" /><Compile Include="SettleStepTests.cs" /><Compile Include="DevHelperTests.cs" /><Compile Include="../src/DevHelper.cs" Link="DevHelper.cs" /></ItemGroup>
   <ItemGroup><Compile Include="RecipeKeeperTests.cs" /><Compile Include="../src/RecipeKeeperLogic.cs" Link="RecipeKeeperLogic.cs" /></ItemGroup>
   <ItemGroup><Compile Include="WorkGoalsTests.cs" /><Compile Include="../src/WorkGoals.cs" Link="WorkGoals.cs" /></ItemGroup>
   <ItemGroup><Compile Include="BeaverStatsApiTests.cs" /><Compile Include="../src/BeaverStatsApi.cs" Link="BeaverStatsApi.cs" /></ItemGroup>

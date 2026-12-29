@@ -88,6 +88,12 @@ static class KnowledgeStatsTests
         }
         var reloaded = new KnowledgeStats(); reloaded.DecodeDays(stats.EncodeDays()); reloaded.EndRefresh(1001);
         check(reloaded.GetDailyTotals(4).StudyXp == stats.GetDailyTotals(4).StudyXp && reloaded.GetDailyTotals(4).SchoolBooksUsed == stats.GetDailyTotals(4).SchoolBooksUsed, "daily ledger survives reload");
+        var loaded = new KnowledgeStats(); loaded.DecodeDays(stats.EncodeDays());
+        check(loaded.Revision == 0, "load alone leaves no snapshot");
+        loaded.BeginRefresh();
+        for (int i = 0; i < beavers.Length; ++i) loaded.AddBeaver(i.ToString("D4"), "Kit " + i, beavers[i]);
+        loaded.EndRefresh(1001);
+        check(loaded.Revision > 0 && Bands(loaded.GetLevelBands()).Sum() == beavers.Length, "refresh after load gives a revision and every beaver");
         var hoursStats = new KnowledgeStats();
         var goal = new ShiftGoal(); goal.Plan("WoodWorkshop.IronTeeth", 6, 16, 10);
         goal = ShiftGoal.Decode(goal.Encode());

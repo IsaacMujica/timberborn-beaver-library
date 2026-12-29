@@ -24,7 +24,7 @@ using Timberborn.WorldPersistence;
 using Timberborn.Localization;
 namespace BeaverLibrary
 {
-    public sealed class KnowledgeService : ILoadableSingleton, IUnloadableSingleton, ISaveableSingleton
+    public sealed class KnowledgeService : ILoadableSingleton, IPostLoadableSingleton, IUnloadableSingleton, ISaveableSingleton
     {
         private static readonly SingletonKey Key = new SingletonKey("BL_ShadowKnowledge");
         private static readonly PropertyKey<string> SeedKey = new PropertyKey<string>("WorldSeed");
@@ -101,6 +101,8 @@ namespace BeaverLibrary
             try { Kit.Start(this); }
             catch (Exception e) { ShadowLog.Once("beaver kit start", e); }
         }
+        // Saved beavers load after every singleton's Load and before PostLoad, so this is the first point where they are known.
+        public void PostLoad() => Observe("knowledge snapshot at load", () => { if (_beavers.Count > 0) RefreshSnapshot(Now); });
         public void Save(ISingletonSaver saver)
         {
             var saved = saver.GetSingleton(Key); saved.Set(SeedKey, Seed);
@@ -288,6 +290,18 @@ namespace BeaverLibrary
             if (NoShiftTransitions(_hours.WorkedPartOfDay)) Observe("daytime start", () => SettleAll(true));
         }
         internal static bool NoShiftTransitions(float workedPartOfDay) => workedPartOfDay >= .999f || workedPartOfDay <= 0f;
+        private void RefreshSnapshot(double now)
+        {
+            _stats.BeginRefresh();
+            foreach (var b in _beavers)
+                if (b.Valid && b.GetComponent<Character>()?.Alive == true)
+                {
+                    var worker = b.GetComponent<Worker>();
+                    string currentJob = worker?.Employed == true ? worker.Workplace?.GetComponent<TemplateSpec>()?.TemplateName : null;
+                    _stats.AddBeaver(Id(b), b.GetComponent<Character>().FirstName, b.Data, currentJob);
+                }
+            _stats.EndRefresh(now);
+        }
         // dawn: the one daily checkpoint is both the shift end (kits, free hours) and the next shift start.
         private void SettleAll(bool dawn)
         {
@@ -373,15 +387,7 @@ namespace BeaverLibrary
             }
             SchoolRuntime.RefreshAll();
             _stats.Record(Day, studyXp, booksUsed);
-            _stats.BeginRefresh();
-            foreach (var b in _beavers)
-                if (b.Valid && b.GetComponent<Character>()?.Alive == true)
-                {
-                    var worker = b.GetComponent<Worker>();
-                    string currentJob = worker?.Employed == true ? worker.Workplace?.GetComponent<TemplateSpec>()?.TemplateName : null;
-                    _stats.AddBeaver(Id(b), b.GetComponent<Character>().FirstName, b.Data, currentJob);
-                }
-            _stats.EndRefresh(now);
+            RefreshSnapshot(now);
             if (ShadowSettings.DebugLog)
                 UnityEngine.Debug.Log($"[BeaverLibrary] shadow settlement {(dawn ? "dawn" : _hours.AreWorkingHours ? "shift-start" : "shift-end")}: beavers={settled}, jobs={jobs}, failed={failed}, tracking={ShadowSettings.Tracking}, studyXP={studyXp:F3}, booksUsed={booksUsed}, {totals.Text()}");
         }

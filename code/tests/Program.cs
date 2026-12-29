@@ -177,6 +177,7 @@ static class Program
         HallRulesTests.Run(Check);
         SpeedScalingTests.Run(Check);
         ClockGuardTests.Run(Check);
+        SettleStepTests.Run(Check);
         DevHelperTests.Run(Check);
         DebugDaySummaryTests.Run(Check);
         PartnerSchoolTests.Run(Check);
