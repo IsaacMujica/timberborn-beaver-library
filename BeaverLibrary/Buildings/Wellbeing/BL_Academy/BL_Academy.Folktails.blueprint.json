@@ -1,0 +1,1153 @@
+{
+  "BuildingSpec": {
+    "SelectionSoundName": "Default",
+    "LoopingSoundName": "",
+    "BuildingCost": [
+      {
+        "Id": "Plank",
+        "Amount": 80
+      },
+      {
+        "Id": "Gear",
+        "Amount": 30
+      },
+      {
+        "Id": "MetalBlock",
+        "Amount": 20
+      },
+      {
+        "Id": "TreatedPlank",
+        "Amount": 30
+      },
+      {
+        "Id": "Book",
+        "Amount": 20
+      }
+    ],
+    "ScienceCost": 1200,
+    "PlaceFinished": false,
+    "FinishableWithBeaversOnSite": false,
+    "DrawRangeBoundsOnIt": false
+  },
+  "BuildingModelSpec": {
+    "FinishedModelName": "#Finished",
+    "UnfinishedModelName": "#Unfinished",
+    "FinishedUncoveredModelName": "",
+    "UndergroundModelName": "",
+    "ConstructionModeModel": "Finished",
+    "UndergroundModelDepth": 0
+  },
+  "AttractionSpec": {
+    "Effects": [
+      {
+        "NeedId": "BL_Schooling",
+        "PointsPerHour": 0.12,
+        "SatisfyToMaxValue": false
+      },
+      {
+        "NeedId": "Campfire",
+        "PointsPerHour": 0.6,
+        "SatisfyToMaxValue": false
+      }
+    ]
+  },
+  "WorkplaceSpec": {
+    "MaxWorkers": 2,
+    "DefaultWorkers": 2,
+    "DefaultWorkerType": "Beaver",
+    "DisallowOtherWorkerTypes": true,
+    "WorkerTypeUnlockCosts": []
+  },
+  "FixedSlotManagerSpec": {},
+  "TransformSlotInitializerSpec": {
+    "Slots": [
+      {
+        "SlotKeyword": "School",
+        "Animation": "Sitting",
+        "Inanimate": false,
+        "RandomizeYRotation": false,
+        "WaterSlot": false
+      }
+    ]
+  },
+  "EnterableSpec": {
+    "OperatingState": "Finished",
+    "LimitedCapacityFinished": true,
+    "CapacityFinished": 12,
+    "LimitedCapacityUnfinished": false,
+    "CapacityUnfinished": 0
+  },
+  "TemplateSpec": {
+    "TemplateName": "BL_Academy.Folktails",
+    "BackwardCompatibleTemplateNames": [],
+    "RequiredFeatureToggle": "",
+    "DisablingFeatureToggle": ""
+  },
+  "BlockObjectSpec": {
+    "Size": {
+      "X": 3,
+      "Y": 3,
+      "Z": 2
+    },
+    "Blocks": [
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Ground",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "BlockObject",
+        "OccupyAllBelow": false,
+        "Underground": false
+      }
+    ],
+    "Entrance": {
+      "HasEntrance": true,
+      "Coordinates": {
+        "X": 1,
+        "Y": -1,
+        "Z": 0
+      }
+    },
+    "BaseZ": 0,
+    "Overridable": false,
+    "Flippable": true
+  },
+  "BuildingAccessibleSpec": {
+    "LocalAccess": {
+      "X": 1.5,
+      "Y": 0.0,
+      "Z": 0.7000005
+    },
+    "ForceOneFinalAccess": false
+  },
+  "PlaceableBlockObjectSpec": {
+    "ToolGroupId": "Wellbeing",
+    "ToolOrder": 97,
+    "ToolShape": "Square",
+    "Layout": "Single",
+    "CustomPivot": {
+      "HasCustomPivot": false,
+      "Coordinates": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      }
+    },
+    "CanBeAttachedToTerrainSide": false,
+    "DevModeTool": false
+  },
+  "LabeledEntitySpec": {
+    "DisplayNameLocKey": "Building.BL_Academy.DisplayName",
+    "DescriptionLocKey": "Building.BL_Academy.Description",
+    "FlavorDescriptionLocKey": "Building.BL_Academy.FlavorDescription",
+    "Icon": "Buildings/Wellbeing/BL_Academy/BL_AcademyIcon"
+  },
+  "ConstructionSiteProgressVisualizerSpec": {
+    "ProgressThresholds": [
+      0.0,
+      0.3
+    ]
+  },
+  "GoodConsumingBuildingSpec": {
+    "FullInventoryWorkHours": 200,
+    "ConsumedGoods": [
+      {
+        "GoodId": "Book",
+        "GoodPerHour": 0.1
+      }
+    ]
+  },
+  "Children": {
+    "#Finished": {
+      "TimbermeshSpec": {
+        "Model": "Buildings/Wellbeing/BL_Academy/BL_Academy.Folktails.Model"
+      },
+      "CollidersSpec": {
+        "BoxColliders": [
+          {
+            "Center": {
+              "X": 1.5,
+              "Y": 0.9,
+              "Z": 1.5
+            },
+            "Size": {
+              "X": 3,
+              "Y": 1.8,
+              "Z": 3
+            }
+          }
+        ],
+        "SphereColliders": [],
+        "CapsuleColliders": []
+      }
+    },
+    "#Unfinished": {
+      "Children": {
+        "ConstructionBase3x3#nested": {
+          "BlueprintPath": "ConstructionBases/ConstructionBase3x3/ConstructionBase3x3.blueprint"
+        },
+        "ConstructionStage0": {
+          "TimbermeshSpec": {
+            "Model": "Buildings/Wellbeing/BL_Academy/BL_Academy.Folktails.ConstructionStage0.Model"
+          },
+          "CollidersSpec": {
+            "BoxColliders": [
+              {
+                "Center": {
+                  "X": 1.5,
+                  "Y": 0.05,
+                  "Z": 1.5
+                },
+                "Size": {
+                  "X": 3.0,
+                  "Y": 0.1,
+                  "Z": 3.0
+                }
+              }
+            ],
+            "SphereColliders": [],
+            "CapsuleColliders": []
+          }
+        },
+        "ConstructionStage1": {
+          "TimbermeshSpec": {
+            "Model": "Buildings/Wellbeing/BL_Academy/BL_Academy.Folktails.ConstructionStage1.Model"
+          },
+          "CollidersSpec": {
+            "BoxColliders": [
+              {
+                "Center": {
+                  "X": 1.5,
+                  "Y": 0.05,
+                  "Z": 1.5
+                },
+                "Size": {
+                  "X": 3.0,
+                  "Y": 0.1,
+                  "Z": 3.0
+                }
+              }
+            ],
+            "SphereColliders": [],
+            "CapsuleColliders": []
+          }
+        }
+      }
+    },
+    "#Slot#School_0": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_1": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_2": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_3": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_4": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_5": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 0.25
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_6": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_7": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_8": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_9": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_10": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_11": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 0.6666666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_12": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_13": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_14": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_15": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_16": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_17": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 1.0833333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_18": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_19": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_20": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_21": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_22": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_23": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_24": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_25": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_26": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_27": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_28": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_29": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 1.9166666666666667
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_30": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_31": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_32": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_33": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_34": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_35": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 2.3333333333333335
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_36": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.25,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_37": {
+      "TransformSpec": {
+        "Position": {
+          "X": 0.75,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_38": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.25,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_39": {
+      "TransformSpec": {
+        "Position": {
+          "X": 1.75,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_40": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.25,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    },
+    "#Slot#School_41": {
+      "TransformSpec": {
+        "Position": {
+          "X": 2.75,
+          "Y": 0.15,
+          "Z": 2.75
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1,
+          "Y": 1,
+          "Z": 1
+        }
+      }
+    }
+  }
+}

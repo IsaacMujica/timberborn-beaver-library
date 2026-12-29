@@ -1,0 +1,14 @@
+{
+  "ToolbarSubgroupSpec": {
+    "Id": "BeaverLibrary.Study",
+    "ToolGroupId": "BlockObjectToolGroupSpec.Wellbeing",
+    "TitleLocKey": "BeaverLibrary.Subgroup.Study",
+    "Order": 500,
+    "Buildings": [
+      "BL_Library.Folktails",
+      "BL_Library.IronTeeth",
+      "BL_TrainingHall.IronTeeth",
+      "BL_TrainingHallLarge.IronTeeth"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <PropertyGroup>
+    <TimberbornManagedDirectory Condition="'$(TimberbornManagedDirectory)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Timberborn/Timberborn_Data/Managed</TimberbornManagedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/kit/AttachedParts.cs" Link="kit/AttachedParts.cs" />
+    <Compile Include="../src/kit/PlacementRule.cs" Link="kit/PlacementRule.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <TestGameReference Include="UnityEngine.CoreModule;Timberborn.BaseComponentSystem;Timberborn.BlockSystem;Timberborn.EntitySystem;Timberborn.Localization;Timberborn.SingletonSystem;Timberborn.TemplateSystem" />
+    <Reference Include="@(TestGameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="KnowledgeStatsTests.cs" /><Compile Include="../src/KnowledgeStats.cs" Link="KnowledgeStats.cs" /><Compile Include="JobNamesTests.cs" /><Compile Include="../src/JobNames.cs" Link="JobNames.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="DebugDaySummaryTests.cs" /><Compile Include="../src/DebugDaySummary.cs" Link="DebugDaySummary.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="PartnerSchoolTests.cs" /><Compile Include="../src/PartnerSchool.cs" Link="PartnerSchool.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="PatchGateTests.cs" /><Compile Include="../src/ShadowSettings.cs" Link="ShadowSettings.cs" /><Compile Include="../src/PatchPlan.cs" Link="PatchPlan.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="SchoolRegistryTests.cs" /><Compile Include="../src/SchoolRegistry.cs" Link="SchoolRegistry.cs" /><Compile Include="SchoolsTests.cs" /><Compile Include="../src/Schools.cs" Link="Schools.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="StatEffectsTests.cs" /><Compile Include="../src/StatEffects.cs" Link="StatEffects.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="UnloadContractTests.cs" /><Compile Include="HallRulesTests.cs" /><Compile Include="SpeedScalingTests.cs" /><Compile Include="ClockGuardTests.cs" /><Compile Include="DevHelperTests.cs" /><Compile Include="../src/DevHelper.cs" Link="DevHelper.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="RecipeKeeperTests.cs" /><Compile Include="../src/RecipeKeeperLogic.cs" Link="RecipeKeeperLogic.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="WorkGoalsTests.cs" /><Compile Include="../src/WorkGoals.cs" Link="WorkGoals.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="BeaverStatsApiTests.cs" /><Compile Include="../src/BeaverStatsApi.cs" Link="BeaverStatsApi.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="EngineeringLinkTests.cs" /><Compile Include="../src/EngineeringLinkLogic.cs" Link="EngineeringLinkLogic.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="Program.cs" /><Compile Include="StudyTests.cs" /><Compile Include="../src/StudyBooks.cs" Link="StudyBooks.cs" /><Compile Include="LibraryRosterTests.cs" /><Compile Include="../src/LibraryRoster.cs" Link="LibraryRoster.cs" /><Compile Include="HookContracts.cs" /><Compile Include="../src/XpMath.cs" Link="XpMath.cs" /><Compile Include="../src/StatRoll.cs" Link="StatRoll.cs" /><Compile Include="../src/KnowledgeData.cs" Link="KnowledgeData.cs" /></ItemGroup>
+</Project>

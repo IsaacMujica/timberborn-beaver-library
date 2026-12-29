@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- No PDB and no local paths in the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <DebugType>none</DebugType>
+    <TargetFramework>netstandard2.1</TargetFramework><Version>1.0.1</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><LangVersion>latest</LangVersion>
+    <AssemblyName>BeaverLibrary</AssemblyName><RootNamespace>BeaverLibrary</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The Steam library that holds Timberborn: dotnet build -c Release -p:SteamLibrary=D:/SteamLibrary -->
+    <SteamLibrary Condition="'$(SteamLibrary)' == ''">C:/Program Files (x86)/Steam</SteamLibrary>
+    <TimberbornManagedDirectory Condition="'$(TimberbornManagedDirectory)' == ''">$(SteamLibrary)/steamapps/common/Timberborn/Timberborn_Data/Managed</TimberbornManagedDirectory>
+    <!-- The folder with BeaverKit.dll of Package Beaver 0.8.2.0 or newer. Referenced only, never copied. -->
+    <BeaverKitDirectory Condition="'$(BeaverKitDirectory)' == ''">$(SteamLibrary)/steamapps/workshop/content/1062090/3865357342</BeaverKitDirectory>
+    <TimberbornHarmonyDirectory Condition="'$(TimberbornHarmonyDirectory)' == ''">$(SteamLibrary)/steamapps/workshop/content/1062090/3284904751</TimberbornHarmonyDirectory>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="src/**/*.cs" /><EmbeddedResource Include="src/ToolbarGroup.txt" LogicalName="ToolbarGroup.txt" /></ItemGroup>
+  <ItemGroup>
+    <GameReference Include="Timberborn.LifeSystem;Timberborn.BlockSystem;Timberborn.Coordinates;Timberborn.Attractions;Timberborn.Effects;Timberborn.NeedSystem;Timberborn.NeedBehaviorSystem" />
+    <GameReference Include="Timberborn.Carrying;Timberborn.NeedApplication;Timberborn.GameFactionSystem;Timberborn.NeedSpecs;System.Collections.Immutable;Timberborn.BonusSystem;Timberborn.BehaviorSystem;Bindito.Core;Timberborn.TickSystem;Timberborn.Common;UnityEngine.CoreModule;UnityEngine.UIElementsModule;Timberborn.ModManagerScene;Timberborn.SingletonSystem;Timberborn.BaseComponentSystem;Timberborn.Beavers;Timberborn.Characters;Timberborn.EntitySystem;Timberborn.Persistence;Timberborn.WorldPersistence;Timberborn.WorkSystem;Timberborn.Buildings;Timberborn.EnterableSystem;Timberborn.TemplateSystem;Timberborn.TemplateInstantiation;Timberborn.BlueprintSystem;Timberborn.EntityPanelSystem;Timberborn.CoreUI;Timberborn.Localization;Timberborn.TimeSystem;Timberborn.Workshops;Timberborn.StatusSystem;Timberborn.InventorySystem;Timberborn.Goods;Timberborn.GoodConsumingBuildingSystem;Timberborn.MechanicalSystem;Timberborn.Debugging;Timberborn.ToolButtonSystem" />
+    <Reference Include="@(GameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
+    <Reference Include="BeaverKit" HintPath="$(BeaverKitDirectory)/BeaverKit.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(TimberbornHarmonyDirectory)/0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

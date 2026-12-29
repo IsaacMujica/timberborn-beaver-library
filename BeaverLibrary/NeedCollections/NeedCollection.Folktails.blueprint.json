@@ -1,0 +1,9 @@
+{
+  "NeedCollectionSpec": {
+    "CollectionId": "Folktails",
+    "Needs#append": [
+      "BL_Reading",
+      "BL_Schooling"
+    ]
+  }
+}

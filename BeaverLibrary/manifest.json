@@ -1,0 +1,30 @@
+{
+  "Name": "Beaver Library",
+  "Version": "1.0.1",
+  "Id": "Isaac.BeaverLibrary",
+  "MinimumGameVersion": "1.1.2.9",
+  "Description": "Libraries and schools for Folktails and Iron Teeth, with Knowledge statistics. Install Settlement Statistics to see knowledge statistics.",
+  "RequiredMods": [
+    {
+      "Id": "Harmony",
+      "MinimumVersion": "2.4.1"
+    },
+    {
+      "Id": "LocalAI.BeaverKit",
+      "MinimumVersion": "0.8.2.0"
+    }
+  ],
+  "OptionalMods": [
+    {
+      "Id": "eMka.ModSettings"
+    },
+    {
+      "Id": "LocalAI.TimberbornBetterToolbar",
+      "MinimumVersion": "0.6.8.0"
+    },
+    {
+      "Id": "LocalAI.LastFarewell",
+      "MinimumVersion": "0.2.0.0"
+    }
+  ]
+}

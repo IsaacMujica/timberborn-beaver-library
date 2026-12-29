@@ -1,0 +1,7 @@
+{
+  "NeedGroupSpec": {
+    "Id": "BL_Knowledge",
+    "Order": 45,
+    "DisplayNameLocKey": "NeedGroup.BL_Knowledge.DisplayName"
+  }
+}

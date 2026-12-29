@@ -1,0 +1,18 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.IronTeeth",
+    "Blueprints#append": [
+      "Buildings/Wellbeing/BL_Library/BL_Library.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_Academy/BL_Academy.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_Schoolhouse/BL_Schoolhouse.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_WingClassroom/BL_WingClassroom.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_WingReadingRoom/BL_WingReadingRoom.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_WingTradeWorkshop/BL_WingTradeWorkshop.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_WingPlayground/BL_WingPlayground.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_WingTeachersLounge/BL_WingTeachersLounge.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_TrainingHall/BL_TrainingHall.IronTeeth.blueprint",
+      "Buildings/Wellbeing/BL_TrainingHallLarge/BL_TrainingHallLarge.IronTeeth.blueprint",
+      "Buildings/Wood/BL_ManualPress/BL_ManualPress.IronTeeth.blueprint"
+    ]
+  }
+}

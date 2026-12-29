@@ -1,0 +1,15 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverLibrary.TeacherHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "BL_Schoolhouse.Folktails",
+      "BL_Academy.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverLibrary.TeacherHat.Folktails.Model.blueprint"
+  }
+}

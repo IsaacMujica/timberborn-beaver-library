@@ -1,0 +1,17 @@
+{
+  "ToolbarSubgroupSpec": {
+    "Id": "BeaverLibrary.Schools",
+    "ToolGroupId": "BlockObjectToolGroupSpec.Wellbeing",
+    "TitleLocKey": "BeaverLibrary.Subgroup.Schools",
+    "Order": 510,
+    "Buildings": [
+      "BL_Schoolhouse.Folktails",
+      "BL_Academy.Folktails",
+      "BL_WingClassroom.Folktails",
+      "BL_WingReadingRoom.Folktails",
+      "BL_WingTradeWorkshop.Folktails",
+      "BL_WingPlayground.Folktails",
+      "BL_WingTeachersLounge.Folktails"
+    ]
+  }
+}

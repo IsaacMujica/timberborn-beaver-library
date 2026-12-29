@@ -1,0 +1,13 @@
+[BeaverLibrary]
+BL_ManualPress.IronTeeth
+BL_TrainingHallLarge.IronTeeth
+BL_TrainingHall.IronTeeth
+BL_Library.Folktails
+BL_Library.IronTeeth
+BL_Schoolhouse.Folktails
+BL_Academy.Folktails
+BL_WingClassroom.Folktails
+BL_WingReadingRoom.Folktails
+BL_WingTradeWorkshop.Folktails
+BL_WingPlayground.Folktails
+BL_WingTeachersLounge.Folktails

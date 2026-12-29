@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverLibrary.PressHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "BL_ManualPress.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverLibrary.PressHat.IronTeeth.Model.blueprint"
+  }
+}

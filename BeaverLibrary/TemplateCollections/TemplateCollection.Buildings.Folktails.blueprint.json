@@ -1,0 +1,15 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.Folktails",
+    "Blueprints#append": [
+      "Buildings/Wellbeing/BL_Library/BL_Library.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_Schoolhouse/BL_Schoolhouse.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_Academy/BL_Academy.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_WingClassroom/BL_WingClassroom.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_WingReadingRoom/BL_WingReadingRoom.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_WingTradeWorkshop/BL_WingTradeWorkshop.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_WingPlayground/BL_WingPlayground.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_WingTeachersLounge/BL_WingTeachersLounge.Folktails.blueprint"
+    ]
+  }
+}

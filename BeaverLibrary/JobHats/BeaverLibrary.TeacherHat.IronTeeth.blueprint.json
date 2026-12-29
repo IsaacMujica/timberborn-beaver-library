@@ -1,0 +1,17 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverLibrary.TeacherHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "BL_TrainingHall.IronTeeth",
+      "BL_TrainingHallLarge.IronTeeth",
+      "BL_Schoolhouse.IronTeeth",
+      "BL_Academy.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverLibrary.TeacherHat.IronTeeth.Model.blueprint"
+  }
+}

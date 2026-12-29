@@ -1,0 +1,9 @@
+{
+  "BlockObjectToolGroupSpec": {
+    "Id": "BeaverLibrary",
+    "Order": 101,
+    "NameLocKey": "BeaverLibrary.ToolGroup",
+    "Icon": "Sprites/BeaverLibrary/ToolGroup",
+    "FallbackGroup": false
+  }
+}

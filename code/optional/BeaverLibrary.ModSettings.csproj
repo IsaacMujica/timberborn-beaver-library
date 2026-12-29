@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- No PDB and no local paths in the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <SteamLibrary Condition="'$(SteamLibrary)' == ''">C:/Program Files (x86)/Steam</SteamLibrary>
+    <!-- The folder that holds the Mod Settings DLLs. -->
+    <ModSettingsDirectory Condition="'$(ModSettingsDirectory)' == ''">$(SteamLibrary)/steamapps/workshop/content/1062090/3283831040</ModSettingsDirectory>
+    <DebugType>none</DebugType>
+    <TargetFramework>netstandard2.1</TargetFramework><Version>0.8.4</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion><AssemblyName>BeaverLibrary.ModSettings</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TimberbornManagedDirectory Condition="'$(TimberbornManagedDirectory)' == ''">$(SteamLibrary)/steamapps/common/Timberborn/Timberborn_Data/Managed</TimberbornManagedDirectory>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="*.cs" /></ItemGroup>
+  <ItemGroup>
+    <GameReference Include="Bindito.Core;Timberborn.Modding;Timberborn.SettingsSystem;UnityEngine.CoreModule" />
+    <Reference Include="@(GameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
+    <Reference Include="ModSettings.Core;ModSettings.Common" HintPath="$(ModSettingsDirectory)/%(Identity).dll" Private="false" />
+    <Reference Include="BeaverLibrary" HintPath="$(BeaverLibraryAssembly)" Private="false" />
+  </ItemGroup>
+</Project>

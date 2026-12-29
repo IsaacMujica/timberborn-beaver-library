@@ -1,0 +1,20 @@
+{
+  "BL_SchoolSpec": {
+    "TeacherSource": "LastFarewell.ElderPlace",
+    "KitSeats": 6,
+    "KitsPerTeacher": 3,
+    "MaxSchoolDays": 4
+  },
+  "AttractionSpec": {
+    "Effects#append": [
+      {
+        "NeedId": "BL_Schooling",
+        "PointsPerHour": 0.12,
+        "SatisfyToMaxValue": false
+      }
+    ]
+  },
+  "EnterableSpec": {
+    "CapacityFinished": 12
+  }
+}

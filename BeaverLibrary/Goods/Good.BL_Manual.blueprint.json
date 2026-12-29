@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "BL_Manual",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.32,
+      "g": 0.36,
+      "b": 0.38,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 1,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 1040,
+    "Icon": "Sprites/Goods/BL_ManualIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.BL_Manual.DisplayName",
+    "PluralDisplayNameLocKey": "Good.BL_Manual.PluralDisplayName"
+  }
+}
