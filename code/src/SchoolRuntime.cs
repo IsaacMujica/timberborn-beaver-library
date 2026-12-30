@@ -34,7 +34,7 @@ namespace BeaverLibrary
             {
                 if (!LibraryModStarter.MainThread) return Timberborn.BehaviorSystem.Decision.ReleaseNow();
                 if (!_school.HasValue)
-                    _school = SchoolRegistry.TeacherBehaviors.TryGetValue(this, out var b) && b.IsSchool;
+                    _school = SchoolRegistry.TeacherBehaviors.TryGetValue(this, out var b) && (b.IsSchool || b.IsLate);
                 if (_school == true) return base.Decide(agent);
             }
             catch (Exception e) { ShadowLog.Once("teacher behavior", e); }
@@ -63,10 +63,12 @@ namespace BeaverLibrary
         private object _teacherSource;
         private TeacherSourceReader _teacherReader;
         private bool _teachersSubscribed;
-        internal int TeachersPresent { get; private set; }
+        internal int TeachersPresent { get; set; }
         internal void RefreshTeachers() => TeachersPresent = _teacherReader?.Read(_teacherSource) ?? 0;
         internal bool IsSchool => HallRules.IsSchool(Kind) || External;
-        internal bool Relevant => IsSchool || Kind.StartsWith("BL_Wing", StringComparison.Ordinal);
+        internal bool IsLate => HallRules.IsLateSchool(Kind);
+        internal bool NoWings => External || IsLate || Kind == "BL_Schoolhouse";
+        internal bool Relevant => IsSchool || IsLate || Kind.StartsWith("BL_Wing", StringComparison.Ordinal);
         internal string Owner = "";
         internal int Floor;
         internal readonly List<BL_WingAttachment> Wings = new List<BL_WingAttachment>();
@@ -110,6 +112,11 @@ namespace BeaverLibrary
         private Enterable _enterable;
         internal Enterable SchoolEnterable => _enterable;
         internal readonly SchoolKidCount KidCount = new SchoolKidCount();
+        // Adults inside a late school, with the time their unsettled hours start. LateActive = that time is taught.
+        // shortcut: not saved, so a save drops the hours since the last refresh; save the start times if players notice.
+        internal readonly Dictionary<Enterer, double> LatePupils = new Dictionary<Enterer, double>();
+        internal bool LateActive;
+        internal bool LateSettling;
         private Inventory _inventory;
         private PausableBuilding _pausable;
         private StudyBooks _books = new StudyBooks();
@@ -130,7 +137,7 @@ namespace BeaverLibrary
                 GetComponent<Timberborn.Attractions.Attraction>(), GetComponent<Timberborn.Attractions.AttractionNeedBehavior>(),
                 External ? null : GetComponent<BL_TeacherBehavior>());
             SchoolRuntime.Add(this);
-            if (IsSchool && _enterable == null)
+            if ((IsSchool || IsLate) && _enterable == null)
             {
                 _enterable = GetComponent<Enterable>();
                 _enterable.EntererAdded += Added; _enterable.EntererRemoved += Removed;
@@ -138,9 +145,9 @@ namespace BeaverLibrary
                 if (_pausable != null) _pausable.PausedChanged += Paused;
             }
             if (IsSchool) KidCount.Rebuild(_enterable.EnterersInside, e => e.GetComponent<Child>() != null);
-            if (IsSchool && !External && _inventory == null && Stock != null)
+            if ((IsSchool || IsLate) && !External && _inventory == null && Stock != null)
             { _inventory = Stock; _inventory.InventoryStockChanged += InventoryChanged; }
-            if (!External && Kind != "BL_Schoolhouse") SchoolRuntime.Rebuild();
+            if (!NoWings) SchoolRuntime.Rebuild();
             SchoolRuntime.Refresh(this);
         }
         private void ResolvePartner()
@@ -171,11 +178,13 @@ namespace BeaverLibrary
         private void TeachersChanged(object sender, EventArgs args) => KnowledgeService.Observe("school teachers", () => SchoolRuntime.Refresh(this));
         private void Added(object sender, EntererAddedEventArgs args) => KnowledgeService.Observe("school enter", () =>
         {
+            if (IsLate) { SchoolRuntime.Refresh(this); return; }
             KidCount.Enter(args.Enterer.GetComponent<Child>() != null);
             SchoolRuntime.Refresh(this);
         });
         private void Removed(object sender, EntererRemovedEventArgs args) => KnowledgeService.Observe("school exit", () =>
         {
+            if (IsLate) { SchoolRuntime.SettleLate(this); LatePupils.Remove(args.Enterer); SchoolRuntime.Refresh(this); return; }
             KidCount.Leave(args.Enterer.GetComponent<Child>() != null);
             args.Enterer.GetComponent<BL_BeaverKnowledge>()?.Data.School.Track(KnowledgeService.Instance.Now, ""); SchoolRuntime.Refresh(this);
         });
@@ -195,7 +204,7 @@ namespace BeaverLibrary
         {
             if (!Relevant || External) return;
             saver.GetComponent(Key).Set(OrderKey, BuildOrder);
-            if (IsSchool) saver.GetComponent(Key).Set(DebtKey, _unreadable ?? _books.Encode());
+            if (IsSchool || IsLate) saver.GetComponent(Key).Set(DebtKey, _unreadable ?? _books.Encode());
         }
         public void Load(IEntityLoader loader)
         {
@@ -211,9 +220,10 @@ namespace BeaverLibrary
             if (_teachersSubscribed) { _teacherReader.Unsubscribe(_teacherSource, TeachersChanged); _teachersSubscribed = false; }
             SchoolRegistry.Remove(this);
             if (!Relevant) return;
+            if (IsLate) { SchoolRuntime.SettleLate(this); LatePupils.Clear(); }
             if (_enterable != null)
             {
-                foreach (var e in _enterable.EnterersInside) e.GetComponent<BL_BeaverKnowledge>()?.Data.School.Track(KnowledgeService.Instance.Now, "");
+                if (IsSchool) foreach (var e in _enterable.EnterersInside) e.GetComponent<BL_BeaverKnowledge>()?.Data.School.Track(KnowledgeService.Instance.Now, "");
                 _enterable.EntererAdded -= Added; _enterable.EntererRemoved -= Removed;
             }
             if (_inventory != null) _inventory.InventoryStockChanged -= InventoryChanged;
@@ -249,7 +259,7 @@ namespace BeaverLibrary
             Buildings[KnowledgeService.Id(b)] = b;
         }
         internal static void Remove(BL_WingAttachment b)
-        { Buildings.Remove(KnowledgeService.Id(b)); if (!b.External && b.Kind != "BL_Schoolhouse") Rebuild(); }
+        { Buildings.Remove(KnowledgeService.Id(b)); if (!b.NoWings) Rebuild(); }
         internal static bool Pay(string id, double units) => Buildings.TryGetValue(id, out var b) && b.Pay(units);
         internal static void Rebuild()
         {
@@ -281,7 +291,9 @@ namespace BeaverLibrary
         internal static void RefreshAll() { foreach (var b in Buildings.Values) Refresh(b); }
         internal static void Refresh(BL_WingAttachment b)
         {
-            if (!b.IsSchool || KnowledgeService.Instance == null) return;
+            if (KnowledgeService.Instance == null) return;
+            if (b.IsLate) { RefreshLate(b); return; }
+            if (!b.IsSchool) return;
             var visitors = b.GetComponent<Enterable>().EnterersInside.ToArray();
             if (b.External)
             {
@@ -300,9 +312,7 @@ namespace BeaverLibrary
                 return;
             }
             var workplace = b.GetComponent<Workplace>();
-            var teachers = visitors.Select(v => v.GetComponent<Worker>()).Where(w => w != null && w.Employed && w.Workplace == workplace
-                && w.GetComponent<Child>() == null && w.GetComponent<WorkerWorkingHours>()?.AreWorkingHours == true
-                && w.GetComponent<BL_BeaverKnowledge>()?.ClockOffDue != true).ToArray();
+            var teachers = TeachersIn(visitors, workplace);
             bool active = ShadowSettings.Schools && b.Books && b.Powered && b.GetComponent<BlockObject>().IsFinished && !KnowledgeService.IsIdle(workplace)
                 && teachers.Length > 0;
             int capacity = active ? SchoolMath.StudyingCapacity(b.Kits, teachers.Length) : 0;
@@ -314,6 +324,43 @@ namespace BeaverLibrary
                 if (kit == null || !kit.Valid || v.GetComponent<Child>() == null) continue;
                 kit.Data.School.Track(KnowledgeService.Instance.Now, index++ < capacity ? KnowledgeService.Id(b) : "", level, b.Has("TradeWorkshop"), b.Has("ReadingRoom"));
             }
+        }
+        private static Worker[] TeachersIn(IEnumerable<Enterer> visitors, Workplace workplace) =>
+            visitors.Select(v => v.GetComponent<Worker>()).Where(w => w != null && w.Employed && w.Workplace == workplace
+                && w.GetComponent<Child>() == null && w.GetComponent<WorkerWorkingHours>()?.AreWorkingHours == true
+                && w.GetComponent<BL_BeaverKnowledge>()?.ClockOffDue != true).ToArray();
+        // Settle the past interval under its own state first, then read the new state.
+        private static void RefreshLate(BL_WingAttachment b)
+        {
+            SettleLate(b);
+            var visitors = b.SchoolEnterable.EnterersInside.ToArray();
+            var workplace = b.GetComponent<Workplace>();
+            // Adults study in free hours, when the teacher is off shift too: a hired teacher is enough (1 teacher rule).
+            b.TeachersPresent = workplace?.NumberOfAssignedWorkers ?? 0;
+            b.LateActive = b.TeachersPresent > 0 && ShadowSettings.Schools && b.Books && b.Powered
+                && b.GetComponent<BlockObject>().IsFinished && !KnowledgeService.IsIdle(workplace);
+            foreach (var v in visitors)
+                if (!b.LatePupils.ContainsKey(v) && v.GetComponent<BL_BeaverKnowledge>()?.Valid == true && v.GetComponent<Child>() == null
+                    && v.GetComponent<Worker>()?.Workplace != workplace) // the teacher takes no pupil seat
+                    b.LatePupils[v] = KnowledgeService.Instance.Now;
+        }
+        internal static void SettleLate(BL_WingAttachment b)
+        {
+            // Taking a book raises a stock event that refreshes this building again: that refresh reads the new state, but must not settle.
+            if (KnowledgeService.Instance == null || b.LateSettling) return;
+            double now = KnowledgeService.Instance.Now;
+            bool active = b.LateActive;
+            b.LateSettling = true;
+            try
+            {
+                foreach (var pupil in b.LatePupils.Keys.ToArray())
+                {
+                    double start = b.LatePupils[pupil];
+                    b.LatePupils[pupil] = now;
+                    if (active) LateSchool.AddHours(pupil.GetComponent<BL_BeaverKnowledge>().Data, now - start, ShadowSettings.StudyGivesExpertise, b.Pay);
+                }
+            }
+            finally { b.LateSettling = false; }
         }
         internal static void ConfigureNeed(BL_BeaverKnowledge beaver)
         {
@@ -347,7 +394,7 @@ namespace BeaverLibrary
                 if (!LibraryModStarter.MainThread) return;
                 var b = __instance.GetComponent<BL_WingAttachment>();
                 if (b?.Relevant != true) return;
-                if (b.External || b.Kind == "BL_Schoolhouse") SchoolRuntime.Refresh(b); else SchoolRuntime.Rebuild();
+                if (b.NoWings) SchoolRuntime.Refresh(b); else SchoolRuntime.Rebuild();
             }
             catch (Exception e) { ShadowLog.Once("school finished", e); }
         }
@@ -368,8 +415,26 @@ namespace BeaverLibrary
         static void Postfix(Enterable __instance, ref int __result)
         {
             if (SchoolRegistry.Enterables.Count == 0) return;
-            try { if (LibraryModStarter.MainThread && SchoolRegistry.Enterables.TryGetValue(__instance, out var b) && b.IsSchool && !b.External) __result = b.Kits + b.Teachers; }
+            try
+            {
+                if (LibraryModStarter.MainThread && SchoolRegistry.Enterables.TryGetValue(__instance, out var b))
+                {
+                    if (b.IsLate) __result = HallRules.LateSeats(b.Kind) + 1;
+                    else if (b.IsSchool && !b.External) __result = b.Kits + b.Teachers;
+                }
+            }
             catch (Exception e) { ShadowLog.Once("school capacity", e); }
+        }
+    }
+    // Schools register in InitializeEntity, which the game runs before PostInitializeEntity.
+    [HarmonyPatch(typeof(GoodConsumingBuilding), nameof(GoodConsumingBuilding.PostInitializeEntity))]
+    internal static class SchoolLoadConsumptionPatch
+    {
+        static bool Prefix(GoodConsumingBuilding __instance, List<float> ____suppliesLeft)
+        {
+            if (SchoolRegistry.Consumers.Count == 0 || !LibraryModStarter.MainThread) return true;
+            try { return SchoolMath.GameMayOpenGoods(SchoolRegistry.Consumers.TryGetValue(__instance, out var b) && (b.IsSchool || b.IsLate), ____suppliesLeft); }
+            catch (Exception e) { ShadowLog.Once("school load consumption", e); return true; }
         }
     }
     // The stock goods component provides the normal hauling inventory. School debt is the only consumer.
@@ -384,8 +449,10 @@ namespace BeaverLibrary
             {
                 if (SchoolRegistry.LibraryConsumers.TryGetValue(__instance, out var goodId))
                     __state = __instance.Inventory?.UnreservedAmountInStock(goodId) ?? 0;
-                if (!SchoolRegistry.Consumers.TryGetValue(__instance, out var b) || !b.IsSchool) return true;
+                if (!SchoolRegistry.Consumers.TryGetValue(__instance, out var b) || !(b.IsSchool || b.IsLate)) return true;
                 b.WatchPower();
+                // Levels off: a late school is a plain reading place, with the stock's own consumption like the Library.
+                if (b.IsLate && ShadowSettings.Schools && !ShadowSettings.StudyGivesExpertise) return true;
                 return false;
             }
             catch (Exception e) { ShadowLog.Once("school passive consumption", e); return true; }
@@ -425,6 +492,14 @@ namespace BeaverLibrary
                 if (b.Kind == "BL_WingPlayground")
                 {
                     if (!ShadowSettings.Schools || b.Owner.Length == 0 || __0.GetComponent<Child>() == null) __result = null;
+                    return;
+                }
+                if (b?.IsLate == true)
+                {
+                    var adult = __0.GetComponent<BL_BeaverKnowledge>();
+                    if (!ShadowSettings.Schools || adult?.Valid != true || !LateSchool.Admit(ShadowSettings.StudyGivesExpertise,
+                        __0.GetComponent<Child>() != null, adult.Data.RetrainCredit, __0.GetComponent<Enterer>()?.CurrentBuilding == b.SchoolEnterable,
+                        b.LatePupils.Count, HallRules.LateSeats(b.Kind), b.TeachersPresent, b.Powered)) __result = null;
                     return;
                 }
                 if (b?.IsSchool != true) return;

@@ -4,8 +4,20 @@ using System.Linq;
 using BeaverLibrary;
 static class SchoolsTests
 {
+    // The game's GoodConsumingBuilding on load: PostInitializeEntity -> HasSupplies opens one good when none is open.
+    private static (int Stock, float Left) Load(bool school, int stock, float left, int loads)
+    {
+        for (int i = 0; i < loads; ++i)
+            if (SchoolMath.GameMayOpenGoods(school, new List<float> { left }) && left <= 0 && stock > 0) { --stock; left = 1; }
+        return (stock, left);
+    }
     internal static void Run(Action<bool, string> check)
     {
+        check(Load(true, 5, 0, 1) == (5, 0) && Load(true, 5, 0, 3) == (5, 0), "load: a school keeps all its goods");
+        check(Load(true, 4, 1, 1) == (4, 1) && Load(true, 4, 1, 3) == (4, 1), "load: a school saved with an opened good (1.0.5, 1.1.2) loses no other");
+        check(Load(true, 0, 0, 2) == (0, 0) && Load(true, 0, 1, 2) == (0, 1), "load: an empty school stays as it is");
+        check(Load(false, 5, 0, 3) == (4, 1), "load: other buildings open one good as in the game");
+        check(SchoolMath.GameMayOpenGoods(true, new List<float>()), "load: a wing without goods is left to the game");
         SchoolCell[] Rect(int x, int y, int w, int h, int z = 0) => Enumerable.Range(0, w * h).Select(i => new SchoolCell(x + i % w, y + i / w, z)).ToArray();
         var academy = new SchoolPlot { Id = "A", Kind = "BL_Academy", Finished = true, Cells = Rect(0, 0, 3, 3) };
         check(SchoolMath.Touches(academy.Cells, Rect(3, 0, 2, 2)), "wing edge adjacency");

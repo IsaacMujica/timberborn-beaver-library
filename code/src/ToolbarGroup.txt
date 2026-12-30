@@ -11,3 +11,5 @@ BL_WingReadingRoom.Folktails
 BL_WingTradeWorkshop.Folktails
 BL_WingPlayground.Folktails
 BL_WingTeachersLounge.Folktails
+BL_RetrainingLine.IronTeeth
+BL_TradeLodge.Folktails

@@ -11,7 +11,9 @@
       "BL_WingReadingRoom.Folktails",
       "BL_WingTradeWorkshop.Folktails",
       "BL_WingPlayground.Folktails",
-      "BL_WingTeachersLounge.Folktails"
+      "BL_WingTeachersLounge.Folktails",
+      "BL_TradeLodge.Folktails",
+      "BL_RetrainingLine.IronTeeth"
     ]
   }
 }

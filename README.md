@@ -1,6 +1,6 @@
 # Beaver Library
 
-Beaver Library is a Timberborn mod that adds libraries where workers read and schools where kits learn, for Folktails and Iron Teeth.
+Beaver Library is a Timberborn mod that adds libraries where workers read, schools where kits learn and schools where grown-ups retrain, for Folktails and Iron Teeth.
 
 [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3865763618) · [mod.io page](https://mod.io/g/timberborn/m/beaver-library) · [All my Timberborn mods](https://github.com/IsaacMujica/timberborn-mods)
 
@@ -12,6 +12,7 @@ Beaver Library is a Timberborn mod that adds libraries where workers read and sc
 - Kits go to school and begin their first jobs with some experience.
 - Folktails build an Academy that grows with wings, up to the third floor.
 - Iron Teeth print Technical Manuals and train their kits in powered halls.
+- Grown-ups retrain in a Trade Lodge (Folktails) or a Retraining Line (Iron Teeth), so their next new job starts at up to level 4.
 
 ![The Academy from behind, with wings around it and on its roof](pictures/02-academy-wings.jpg)
 
@@ -35,6 +36,8 @@ Beaver Library is a Timberborn mod that adds libraries where workers read and sc
 | Manual Press | Iron Teeth | 2 × 2 × 3 | | 1 worker | 150 hp | 400 |
 | Training Hall | Iron Teeth | 3 × 3 × 3 | 6 | 1 | 150 hp | 600 |
 | Large Training Hall | Iron Teeth | 4 × 4 × 3 | 18 | 3 | 300 hp | 3,400 |
+| Trade Lodge | Folktails | 4 × 3 × 2 | 8 adults | 1 | | 3,000 |
+| Retraining Line | Iron Teeth | 4 × 3 × 3 | 12 adults | 1 | 300 hp | 4,000 |
 
 Folktails use the game's Books. Iron Teeth use Technical Manuals: the Manual Press makes one from two planks in three hours. A Training Hall without power gives no study day.
 
@@ -68,6 +71,9 @@ The points are paid out at the start and end of the shift and at dawn. At first 
 ### School
 Kits who spend at least 6 hours of a day at school earn a school day. Four days start the kit's first three jobs at level 1. All six days, or five with an experienced teacher, start them at level 2 and add one stat point. With a longer or shorter childhood these numbers grow or shrink with it.
 
+### Schools for grown-ups
+Adults come in their free hours and take lessons of 4 hours. The building needs its teacher, and the Retraining Line needs power too. One Book (Trade Lodge) or one Technical Manual (Retraining Line) is enough for two lessons. After 6 lessons the beaver holds a credit: its next new job starts at half its best level, but never above level 4. A credit is used once, and a beaver who holds one takes no more lessons.
+
 ### Stats
 Every beaver has points from 0 to 3 in Intelligence, Strength and Stamina. They come from the beaver's own id and the settlement, so loading again gives the same ones. The points always show in the beaver's window. They give bonuses only when you turn that on in the settings.
 
@@ -77,7 +83,7 @@ A beaver's window has a Skills box. It shows the job and rank, a bar with the po
 ![The Skills box with job, points and stats](pictures/04-skills-box.jpg)
 
 ### What it saves
-Each beaver's levels, stats and school days, and each building's open book, are saved in the settlement.
+Each beaver's levels, stats, school days, lessons and credit, and each building's open book, are saved in the settlement.
 
 ## Settings
 
@@ -137,7 +143,7 @@ Post in the Discussions tab of the [Workshop page](https://steamcommunity.com/sh
 
 ## About
 
-- Version described: 1.0.5. The version history is in the Workshop page's Change Notes.
+- Version described: 1.1.3. The version history is in the Workshop page's Change Notes.
 - Made with the help of AI: AI tools were used to write, test and document this mod.
 - Licence: [MIT](LICENSE). You may reuse and change this code if you keep the copyright notice. It covers this repository only, not the game or other mods.
 - This is a fan-made mod. It is not made or endorsed by Mechanistry.

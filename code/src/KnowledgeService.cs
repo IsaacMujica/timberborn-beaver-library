@@ -435,12 +435,12 @@ namespace BeaverLibrary
         private void Assigned(object sender, WorkerChangedEventArgs args) => KnowledgeService.Observe("worker assigned", () =>
         {
             _service.Sync(args.Worker.GetComponent<BL_BeaverKnowledge>(), _workplace, true);
-            var school = _workplace.GetComponent<BL_WingAttachment>(); if (school?.IsSchool == true) SchoolRuntime.Refresh(school);
+            var school = _workplace.GetComponent<BL_WingAttachment>(); if (school?.IsSchool == true || school?.IsLate == true) SchoolRuntime.Refresh(school);
         });
         private void Unassigned(object sender, WorkerChangedEventArgs args) => KnowledgeService.Observe("worker unassigned", () =>
         {
             _service.Sync(args.Worker.GetComponent<BL_BeaverKnowledge>(), null, true);
-            var school = _workplace.GetComponent<BL_WingAttachment>(); if (school?.IsSchool == true) SchoolRuntime.Refresh(school);
+            var school = _workplace.GetComponent<BL_WingAttachment>(); if (school?.IsSchool == true || school?.IsLate == true) SchoolRuntime.Refresh(school);
         });
         public void DeleteEntity()
         {

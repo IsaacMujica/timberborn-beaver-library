@@ -20,9 +20,13 @@ namespace BeaverLibrary
         public SchoolCell? Facing;
     }
     // IT Training Halls (0.9.1): schools with no wings; the Large Hall has every wing effect built in.
+    // Late schools (1.1.0) teach adults only; IsSchool stays false for them, so no kit path sees them.
     public static class HallRules
     {
         public const string Small = "BL_TrainingHall", Large = "BL_TrainingHallLarge";
+        public const string TradeLodge = "BL_TradeLodge", RetrainingLine = "BL_RetrainingLine";
+        public static int LateSeats(string kind) => kind == TradeLodge ? 8 : kind == RetrainingLine ? 12 : 0;
+        public static bool IsLateSchool(string kind) => LateSeats(kind) > 0;
         public static bool IsHall(string kind) => kind == Small || kind == Large;
         public static bool IsSchool(string kind) => kind == "BL_Academy" || kind == "BL_Schoolhouse" || IsHall(kind);
         public static bool AcademySized(string kind) => kind == "BL_Academy" || kind == Large;
@@ -31,7 +35,7 @@ namespace BeaverLibrary
     }
     public static class SchoolMath
     {
-        // 4 ground + 4 upper, three floors.
+        // Rule: 4 ground + 4 upper, three floors.
         public static readonly PartRules WingRules = new PartRules
         {
             MainTemplates = new[] { "BL_Academy" }, MaxGround = 4, MaxUpper = 4, MaxTotal = 8,
@@ -68,6 +72,9 @@ namespace BeaverLibrary
         public static int Bonus(int days, int requiredDays, int childhoodDays = 6) =>
             days >= ScaledDays(requiredDays, childhoodDays) ? 2 : days >= ScaledDays(4, childhoodDays) ? 1 : 0;
         public static double BookUnits(bool reading) => StudyBooks.XpPerBook / (reading ? 5 : 4);
+        // On every load the game opens one good in a building that has none open. Our schools never use an opened good (they pay
+        // from the stock), so there it would be lost. One that an older version opened stays as it is: then the game takes nothing.
+        public static bool GameMayOpenGoods(bool school, List<float> opened) => !school || opened.TrueForAll(left => left > 0);
     }
     // Saved per-kit intervals, split at midnight. Settlement is once per calendar day, at shift end.
     public sealed class SchoolProgress

@@ -121,6 +121,7 @@ static class Program
         EngineeringLinkTests.Run(Check);
         StatEffectsTests.Run(Check);
         BeaverStatsApiTests.Run(Check);
+        LateSchoolTests.Run(Check);
         Near(XpMath.Threshold(3), 417.25, "L3 cumulative cost");
         Near(XpMath.Delta(0, 1, 0, 10), 12, "one hour of reading");
         Near(XpMath.Delta(0, 1, 0, 10, true), 15, "mentor multiplier");

@@ -7,7 +7,8 @@
     "Age": "Adult",
     "Workplaces": [
       "BL_Schoolhouse.Folktails",
-      "BL_Academy.Folktails"
+      "BL_Academy.Folktails",
+      "BL_TradeLodge.Folktails"
     ],
     "Priority": 10,
     "HatModel": "JobHats/BeaverLibrary.TeacherHat.Folktails.Model.blueprint"

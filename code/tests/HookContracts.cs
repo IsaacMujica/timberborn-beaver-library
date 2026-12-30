@@ -81,7 +81,7 @@ static class HookContracts
         Type("Timberborn.Workshops", "Timberborn.Workshops.LackOfResourcesStatus", Array.Empty<string>(), new[] { "_lackOfResourcesStatusToggle" });
         Type("Timberborn.Workshops", "Timberborn.Workshops.NoRecipeStatus", Array.Empty<string>(), new[] { "_noRecipeStatusToggle" });
         Type("Timberborn.WorkSystem", "Timberborn.WorkSystem.WorkingHoursManager", new[] { "get_AreWorkingHours", "get_WorkedPartOfDay" });
-        Type("Timberborn.GoodConsumingBuildingSystem", "Timberborn.GoodConsumingBuildingSystem.GoodConsumingBuilding", new[] { "get_Inventory" });
+        Type("Timberborn.GoodConsumingBuildingSystem", "Timberborn.GoodConsumingBuildingSystem.GoodConsumingBuilding", new[] { "get_Inventory", "PostInitializeEntity" }, new[] { "_suppliesLeft" });
         Type("Timberborn.InventorySystem", "Timberborn.InventorySystem.Inventory", new[] { "UnreservedAmountInStock", "TakeConsumed", "add_InventoryStockChanged", "remove_InventoryStockChanged" });
         Type("Timberborn.Goods", "Timberborn.Goods.GoodAmount", new[] { ".ctor" });
         Type("Timberborn.EntitySystem", "Timberborn.EntitySystem.IPostInitializableEntity", new[] { "PostInitializeEntity" });

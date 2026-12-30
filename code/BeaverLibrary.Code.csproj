@@ -3,7 +3,7 @@
     <!-- No PDB and no local paths in the DLL. -->
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <DebugType>none</DebugType>
-    <TargetFramework>netstandard2.1</TargetFramework><Version>1.0.5</Version>
+    <TargetFramework>netstandard2.1</TargetFramework><Version>1.1.3</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><LangVersion>latest</LangVersion>
     <AssemblyName>BeaverLibrary</AssemblyName><RootNamespace>BeaverLibrary</RootNamespace>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>

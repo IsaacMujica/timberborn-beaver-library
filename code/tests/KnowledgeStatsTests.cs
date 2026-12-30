@@ -9,7 +9,7 @@ static class KnowledgeStatsTests
     internal static void Run(Action<bool, string> check)
     {
         var random = new Random(106); var stats = new KnowledgeStats();
-        check(stats.ApiVersion == 1 && stats.ApiMinorVersion == 2 && stats.Revision == 0, "API initial empty snapshot");
+        check(stats.ApiVersion == 1 && stats.ApiMinorVersion == 3 && stats.Revision == 0, "API initial empty snapshot");
         var beavers = Enumerable.Range(0, 350).Select(i => new KnowledgeData { Stats = StatRoll.Roll(i.ToString(), "stats", i % 2 == 0) }).ToArray();
         int Band(int level) => level == 0 ? 0 : level <= 3 ? 1 : level <= 6 ? 2 : level <= 9 ? 3 : 4;
         int[] Bands(LevelBandCounts c) => new[] { c.Novice, c.Apprentice, c.Journeyman, c.Master, c.Grandmaster };

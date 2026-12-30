@@ -9,7 +9,8 @@
       "Buildings/Wellbeing/BL_WingReadingRoom/BL_WingReadingRoom.Folktails.blueprint",
       "Buildings/Wellbeing/BL_WingTradeWorkshop/BL_WingTradeWorkshop.Folktails.blueprint",
       "Buildings/Wellbeing/BL_WingPlayground/BL_WingPlayground.Folktails.blueprint",
-      "Buildings/Wellbeing/BL_WingTeachersLounge/BL_WingTeachersLounge.Folktails.blueprint"
+      "Buildings/Wellbeing/BL_WingTeachersLounge/BL_WingTeachersLounge.Folktails.blueprint",
+      "Buildings/Wellbeing/BL_TradeLodge/BL_TradeLodge.Folktails.blueprint"
     ]
   }
 }

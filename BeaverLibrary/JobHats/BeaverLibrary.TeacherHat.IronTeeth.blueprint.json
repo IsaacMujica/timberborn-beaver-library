@@ -9,7 +9,8 @@
       "BL_TrainingHall.IronTeeth",
       "BL_TrainingHallLarge.IronTeeth",
       "BL_Schoolhouse.IronTeeth",
-      "BL_Academy.IronTeeth"
+      "BL_Academy.IronTeeth",
+      "BL_RetrainingLine.IronTeeth"
     ],
     "Priority": 10,
     "HatModel": "JobHats/BeaverLibrary.TeacherHat.IronTeeth.Model.blueprint"

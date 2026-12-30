@@ -23,4 +23,5 @@
   <ItemGroup><Compile Include="BeaverStatsApiTests.cs" /><Compile Include="../src/BeaverStatsApi.cs" Link="BeaverStatsApi.cs" /></ItemGroup>
   <ItemGroup><Compile Include="EngineeringLinkTests.cs" /><Compile Include="../src/EngineeringLinkLogic.cs" Link="EngineeringLinkLogic.cs" /></ItemGroup>
   <ItemGroup><Compile Include="Program.cs" /><Compile Include="StudyTests.cs" /><Compile Include="../src/StudyBooks.cs" Link="StudyBooks.cs" /><Compile Include="LibraryRosterTests.cs" /><Compile Include="../src/LibraryRoster.cs" Link="LibraryRoster.cs" /><Compile Include="HookContracts.cs" /><Compile Include="../src/XpMath.cs" Link="XpMath.cs" /><Compile Include="../src/StatRoll.cs" Link="StatRoll.cs" /><Compile Include="../src/KnowledgeData.cs" Link="KnowledgeData.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="LateSchoolTests.cs" /><Compile Include="../src/LateSchool.cs" Link="LateSchool.cs" /><Compile Include="../src/RetrainCreditApi.cs" Link="RetrainCreditApi.cs" /></ItemGroup>
 </Project>

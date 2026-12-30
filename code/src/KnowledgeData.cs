@@ -49,6 +49,12 @@ namespace BeaverLibrary
         public Activity Current = new Activity();
         public readonly List<Activity> Periods = new List<Activity>();
         public readonly List<JobKnowledge> Jobs = new List<JobKnowledge>();
+        // Late schools: lessons 0..CourseLessons and the hours toward the next one. HadJobs outlives the 5-job pruning.
+        private const int HadJobsSaved = 64;
+        public int LateLessons;
+        public double LateHours;
+        public bool RetrainCredit;
+        public readonly List<string> HadJobs = new List<string>();
         public JobKnowledge Find(string name) => Jobs.Find(j => j.Name == name);
         public void CompleteSchooling(bool enabled, int childhoodDays = 6)
         {
@@ -64,6 +70,7 @@ namespace BeaverLibrary
             var job = Find(name);
             if (job == null)
             {
+                int best = LateSchool.BestLevel(Jobs); // before the General migration removes a job
                 job = new JobKnowledge { Name = name, LastUsed = now };
                 if (name != "General")
                 {
@@ -78,10 +85,16 @@ namespace BeaverLibrary
                     }
                     if (JobsStarted++ < School.BonusJobs && schools && SchoolDays >= SchoolMath.ScaledDays(4, childhoodDays))
                         job.Xp = Math.Min(XpMath.Threshold(3), Math.Max(job.Xp, XpMath.Threshold(SchoolMath.Bonus(SchoolDays, School.RequiredDays, childhoodDays))));
+                    if (RetrainCredit && !HadJobs.Contains(name))
+                    {
+                        job.Xp = Math.Max(job.Xp, XpMath.Threshold(LateSchool.CreditLevel(best)));
+                        RetrainCredit = false; LateLessons = 0; LateHours = 0;
+                    }
                 }
                 job.ReachedOne |= XpMath.Level(job.Xp) >= 1;
                 Jobs.Add(job);
             }
+            if (name != "General" && !HadJobs.Contains(name)) HadJobs.Add(name);
             job.LastUsed = now;
             while (Jobs.Count(j => j.Name != "General") > 5)
                 Jobs.Remove(Jobs.Where(j => j.Name != "General" && j != job).OrderBy(j => j.LastUsed).ThenBy(j => j.Name, StringComparer.Ordinal).First());
@@ -157,7 +170,7 @@ namespace BeaverLibrary
             {
                 using (var w = new BinaryWriter(stream, Encoding.UTF8, true))
                 {
-                    w.Write(4); w.Write(Stats != null);
+                    w.Write(5); w.Write(Stats != null);
                     if (Stats != null)
                     {
                         w.Write(Stats.Intelligence); w.Write(Stats.Strength); w.Write(Stats.Stamina);
@@ -168,6 +181,9 @@ namespace BeaverLibrary
                     w.Write(Jobs.Count);
                     foreach (var j in Jobs) { w.Write(j.Name); w.Write(j.Xp); w.Write(j.LastUsed); w.Write(j.ReachedOne); }
                     w.Write(School.Encode());
+                    w.Write(LateLessons); w.Write(LateHours); w.Write(RetrainCredit);
+                    int skipped = Math.Max(0, HadJobs.Count - HadJobsSaved); // the oldest names go first
+                    w.Write(HadJobs.Count - skipped); foreach (var name in HadJobs.Skip(skipped)) w.Write(name);
                 }
                 return Convert.ToBase64String(stream.ToArray());
             }
@@ -178,7 +194,7 @@ namespace BeaverLibrary
             using (var r = new BinaryReader(stream, Encoding.UTF8))
             {
                 int version = r.ReadInt32();
-                if (version < 1 || version > 4) throw new InvalidDataException("Unsupported Beaver Library save version");
+                if (version < 1 || version > 5) throw new InvalidDataException("Unsupported Beaver Library save version");
                 var d = new KnowledgeData { LoadedVersion = version };
                 if (r.ReadBoolean()) d.Stats = new BeaverStats {
                     Intelligence = Stat(r), Strength = Stat(r), Stamina = Stat(r), RolledPoints = Count(r, 6),
@@ -195,6 +211,18 @@ namespace BeaverLibrary
                     d.Jobs.Add(j);
                 }
                 if (version >= 3) d.School = SchoolProgress.Decode(r.ReadString());
+                if (version >= 5)
+                {
+                    d.LateLessons = Count(r, LateSchool.CourseLessons); d.LateHours = Number(r); d.RetrainCredit = r.ReadBoolean();
+                    int had = Count(r, HadJobsSaved);
+                    for (int i = 0; i < had; ++i)
+                    {
+                        string name = r.ReadString();
+                        if (d.HadJobs.Contains(name)) throw new InvalidDataException("Duplicate past job");
+                        d.HadJobs.Add(name);
+                    }
+                }
+                else foreach (var j in d.Jobs) if (j.Name != "General") d.HadJobs.Add(j.Name);
                 if (stream.Position != stream.Length) throw new InvalidDataException("Trailing data in knowledge save");
                 return d;
             }

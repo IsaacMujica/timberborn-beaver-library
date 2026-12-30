@@ -27,6 +27,12 @@ namespace BeaverLibrary
         {
             _root.ToggleDisplayStyle(_building?.Relevant == true);
             if (_building?.Relevant != true) return;
+            if (_building.IsLate)
+            {
+                _text.text = _loc.T("BL.Job.Gnawfessor") + ": " + _building.TeachersPresent + " / 1 · " + _loc.T("BL.Late.Adults") + ": "
+                    + _building.LatePupils.Count + " / " + HallRules.LateSeats(_building.Kind);
+                return;
+            }
             if (!_building.IsSchool) { _text.text = _loc.T(_building.Owner.Length == 0 ? "BL.School.NotAttached" : "BL.School.Attached"); return; }
             if (_building.External)
             {

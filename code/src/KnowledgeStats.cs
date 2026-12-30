@@ -92,6 +92,7 @@ namespace BeaverLibrary.Api
         /// <summary>Stat bonus percent (0, 1, 4, 9 for points 0..3), from StatEffects.</summary>
         int GetStatEffectPercent(KnowledgeStat stat, int points);
         bool StatsBonusesOn { get; }
+        // v1.3: no new members here; per-beaver retraining is BeaverLibrary.Api.RetrainCredit.TryGet.
     }
     /// <summary>Game-side live reads; implemented by KnowledgeLive. Values read on demand, never cached.</summary>
     internal interface IKnowledgeLive
@@ -135,7 +136,7 @@ namespace BeaverLibrary.Api
         private void CheckThread()
         { if (Thread.CurrentThread.ManagedThreadId != _thread) throw new InvalidOperationException("Knowledge stats require the game main thread"); }
         public int ApiVersion { get { CheckThread(); return 1; } }
-        public int ApiMinorVersion { get { CheckThread(); return 2; } }
+        public int ApiMinorVersion { get { CheckThread(); return 3; } }
         public double GetFreeHoursGained(int day) => GetDailyTotals(day).FreeHoursGained;
         public long Revision { get { CheckThread(); return _revision; } }
         public double SnapshotHour { get { CheckThread(); return _snapshotHour; } }

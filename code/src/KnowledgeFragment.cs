@@ -21,7 +21,7 @@ namespace BeaverLibrary
         private VisualElement _root;
         private static readonly Color DotOn = new Color(0.93f, 0.85f, 0.55f), DotOff = new Color(0.45f, 0.45f, 0.45f);
         private static readonly Color Dim = new Color(0.75f, 0.75f, 0.70f);
-        private Label _job, _xp, _note, _noBooks, _clockOff;
+        private Label _job, _xp, _late, _note, _noBooks, _clockOff;
         private VisualElement _bar, _barFill, _tiles;
         private StatTile _intelligence, _strength, _stamina;
         private sealed class StatTile { internal VisualElement Root; internal VisualElement[] Dots; internal Label Value; }
@@ -47,6 +47,7 @@ namespace BeaverLibrary
             _barFill = new VisualElement { name = "BL-Skills-BarFill" }; _barFill.style.height = Length.Percent(100);
             _barFill.style.width = Length.Percent(0); _barFill.style.backgroundColor = new Color(0.42f, 0.58f, 0.32f); Box(_barFill, 0, 3); track.Add(_barFill);
             _bar.Add(_xp = StockLabel("BL-Skills-XpText", 12, false, Dim)); _xp.style.marginTop = 2;
+            _root.Add(_late = StockLabel("BL-Skills-Late", 12, false, Dim, true)); _late.style.marginTop = 2; _late.ToggleDisplayStyle(false);
             _root.Add(_note = StockLabel("BL-Skills-Keystone", 12, false, DotOn)); _note.style.marginTop = 2; _note.ToggleDisplayStyle(false);
             _tiles = new VisualElement { name = "BL-Skills-Tiles" }; _tiles.style.flexDirection = FlexDirection.Row; _tiles.style.flexShrink = 0;
             _tiles.style.marginLeft = _tiles.style.marginRight = 0; _tiles.style.marginTop = 8; _root.Add(_tiles);
@@ -126,12 +127,17 @@ namespace BeaverLibrary
                 _clockOff.text = workplace.GetComponent<BL_FullShift>()?.IsFullShift == true || !planned
                     ? _loc.T("BL.Goals.FullShift") : _loc.T("BL.Goals.ClockOff") + ": " + (minute / 60).ToString("00") + ":" + (minute % 60).ToString("00");
             }
+            bool lessons = data.LateLessons > 0 && data.LateLessons < LateSchool.CourseLessons;
+            _late.ToggleDisplayStyle(data.RetrainCredit || lessons);
+            if (data.RetrainCredit) _late.text = string.Format(CultureInfo.CurrentCulture, _loc.T("BL.Late.Retrained"), LateSchool.CreditLevel(LateSchool.BestLevel(data.Jobs)));
+            else if (lessons) _late.text = string.Format(CultureInfo.CurrentCulture, _loc.T("BL.Late.Lessons"), data.LateLessons, LateSchool.CourseLessons);
             string jobTemplate = workplace != null ? data.Current.Job : data.LastJob;
             double xp = data.Find(jobTemplate)?.Xp ?? 0;
             int level = XpMath.Level(xp);
             string rank = level == 0 ? "Novice" : level <= 3 ? "Apprentice" : level <= 6 ? "Journeyman" : level <= 9 ? "Master" : "Grandmaster";
             string jobName = string.IsNullOrEmpty(jobTemplate) || jobTemplate == "General" ? "General" : _beaver.Service.JobNames.Get(jobTemplate);
-            if (workplace?.GetComponent<BL_WingAttachment>()?.IsSchool == true) jobName = _loc.T("BL.Job.Gnawfessor");
+            var school = workplace?.GetComponent<BL_WingAttachment>();
+            if (school?.IsSchool == true || school?.IsLate == true) jobName = _loc.T("BL.Job.Gnawfessor");
             if (jobName == "General") jobName = _loc.T("BL.Shadow.General");
             _job.text = workplace == null ? _loc.T("BL.Skills.NoJob") : jobName + " · " + _loc.T("BL.Level." + rank);
             _bar.ToggleDisplayStyle(workplace != null);

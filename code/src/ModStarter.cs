@@ -27,7 +27,7 @@ namespace BeaverLibrary
         private static readonly (Type Type, PatchGroup Group)[] Patches =
         {
             (typeof(SchoolWorkersPatch), PatchGroup.School), (typeof(SchoolCapacityPatch), PatchGroup.School),
-            (typeof(SchoolConsumptionPatch), PatchGroup.School), (typeof(SchoolAdmissionPatch), PatchGroup.School),
+            (typeof(SchoolConsumptionPatch), PatchGroup.School), (typeof(SchoolLoadConsumptionPatch), PatchGroup.School), (typeof(SchoolAdmissionPatch), PatchGroup.School),
             (typeof(SchoolEffectsPatch), PatchGroup.School)
         };
         private static Harmony _harmony;

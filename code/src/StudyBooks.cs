@@ -23,9 +23,12 @@ namespace BeaverLibrary
             double earned = Math.Min(requestedXp, Math.Max(0, (availableBooks - Debt) * XpPerBook));
             double nextDebt = Debt + earned / XpPerBook;
             int whole = Math.Min(availableBooks, (int)Math.Floor(nextDebt + 1e-12));
-            // Commit debt only after the stock API succeeds.
-            if (whole > 0) takeBooks(whole);
+            // Commit before the take: it raises the stock event, and a payment made inside that event must see the new debt.
+            double before = Debt;
             Debt = Math.Max(0, nextDebt - whole);
+            if (whole > 0)
+                try { takeBooks(whole); }
+                catch { Debt = before; throw; }
             return earned;
         }
         public string Encode() => Debt.ToString("R", CultureInfo.InvariantCulture);
